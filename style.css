@@ -1,0 +1,185 @@
+/* Reset Básico */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-color: #1a1a2e;
+  --lock-color: #ffce00;
+  --green-accent: #4caf50;
+  --red-error: #ff4d4d;
+}
+
+body {
+  background-color: var(--bg-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  font-family: sans-serif;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+/* --- CADEADO --- */
+.padlock {
+  position: relative;
+  width: 100px;
+  transition: transform 0.2s;
+}
+
+.padlock__shackle {
+  width: 60px;
+  height: 50px;
+  border: 12px solid #e0e0e0;
+  border-bottom: 0;
+  border-radius: 50px 50px 0 0;
+  margin: 0 auto;
+  position: relative;
+  top: 15px; 
+  z-index: 0;
+  
+  /* Define o ponto de rotação no "pé" direito da alça */
+  transform-origin: 100% 100%; 
+}
+
+.padlock__body {
+  width: 100px;
+  height: 80px;
+  background: var(--lock-color);
+  border-radius: 15px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 4px 0 #d4a000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.3s;
+}
+
+/* --- ROSTO --- */
+.padlock__face {
+  display: flex;
+  gap: 15px;
+  position: relative;
+  top: 5px;
+  transition: transform 0.2s;
+}
+
+.padlock__eye {
+  width: 10px;
+  height: 10px;
+  background: #000;
+  border-radius: 50%;
+  animation: blink 4s infinite linear;
+}
+
+.padlock__mouth {
+  position: absolute;
+  width: 14px;
+  height: 7px;
+  border-bottom: 3px solid #000;
+  border-radius: 0 0 10px 10px;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: all 0.3s;
+}
+
+/* Animação do Olho Piscando */
+@keyframes blink {
+  0%, 24%, 27%, 100% { transform: scaleY(1); }
+  25%, 26% { transform: scaleY(0); }
+}
+
+/* --- FORMULÁRIO --- */
+.login-form {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.password-input {
+  width: 100%;
+  padding: 12px;
+  border: 3px solid var(--green-accent);
+  border-radius: 5px;
+  background: white;
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+  outline: none;
+  color: #333;
+}
+
+.enter-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--green-accent);
+  border: none;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #388e3c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.enter-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #388e3c;
+}
+
+/* --- ESTADOS INTERATIVOS --- */
+
+/* 1. Estado: ERRO (Triste) */
+.padlock.sad .padlock__body {
+  background-color: var(--red-error);
+  box-shadow: 0 4px 0 #cc0000;
+}
+.padlock.sad .padlock__mouth {
+  border-bottom: none;
+  border-top: 3px solid #000;
+  border-radius: 10px 10px 0 0;
+  top: 16px;
+}
+
+/* 2. Estado: SUCESSO (ANIMAÇÃO REALISTA) */
+
+/* Criamos uma animação sequencial: Sobe -> Depois Gira */
+@keyframes unlock {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  40% {
+    /* Passo 1: Só sobe (desbloqueia) */
+    transform: translateY(-25px) rotate(0deg);
+  }
+  50% {
+    /* Pequena pausa no topo antes de cair pro lado */
+    transform: translateY(-25px) rotate(0deg);
+  }
+  100% {
+    /* Passo 2: Gira para a direita mantendo a altura */
+    transform: translateY(-25px) translateX(5px) rotate(45deg);
+  }
+}
+
+.padlock.open .padlock__shackle {
+  /* Aplica a animação criada acima */
+  animation: unlock 0.8s forwards ease-in-out;
+}
+
+.padlock.open .padlock__eye {
+  background: #388e3c;
+}
